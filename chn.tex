@@ -1,0 +1,178 @@
+% !TeX spellcheck = en_GB
+% !TeX program = pdflatex
+%
+% LuxSleek-CV 1.1 LaTeX template
+% Author: Andreï V. Kostyrka, University of Luxembourg
+%
+% 1.1: added tracking and letter-spacing for prettier lower caps, added `~` for language levels
+% 1.0: initial release
+%
+% This template fills the gap in the available variety of templates
+% by proposing something that is not a custom class, not using any
+% hard-coded settings deeply hidden in style files, and provides
+% a handful of custom command definitions that are as transparent as it gets.
+% Developed at the University of Luxembourg.
+%
+% *NOTHING IS HARCODED, and never should be.*
+%
+% Target audience: applicants in the IT industry, or business in general
+%
+% The main strength of this template is, it explicitly showcases how
+% to break the flow of text to achieve the most flexible right alignment
+% of dates for multiple configurations.
+
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[left = 0mm, right = 0mm, top = 0mm, bottom = 0mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{marvosym}
+% --- 导言区：enumitem 的列表对齐与间距（替换你现在的 \setlist）---
+\usepackage{enumitem}
+\usepackage{setspace}
+\setlist{parsep = 0pt, topsep = 0pt, partopsep = 1pt, itemsep = 1pt, leftmargin = 6mm}
+
+% —— 字体：XeLaTeX + 中英文字体设置 ——
+% —— 字体：XeLaTeX + 中英文字体设置 —— 
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+% 西文
+\setmainfont{Fira Sans}
+\setsansfont{Fira Sans}
+
+% 中文：主字体与无衬线字体都显式指定为中宋，并启用伪字重
+\usepackage[UTF8]{ctex}
+
+% 建议：不要强制把默认族改成 sans，避免家族错配
+% \renewcommand{\familydefault}{\sfdefault}  % ← 把这一行删掉或先注释掉
+
+
+
+\definecolor{cvblue}{HTML}{002147}
+
+
+%%%%%%% USER COMMAND DEFINITIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%
+% These are the real workhorses of this template
+\newcommand{\dates}[1]{\hfill\mbox{\textbf{#1}}} % Bold stuff that doesn’t got broken into lines
+\newcommand{\is}{\par\vskip.5ex plus .4ex} % Item spacing
+\newcommand{\smaller}[1]{{\small$\diamond$\ #1}}
+\newcommand{\headleft}[1]{\vspace*{3ex}\textsc{\textbf{#1}}\par%
+    \vspace*{-1.5ex}\hrulefill\par\vspace*{0.7ex}}
+\newcommand{\headright}[1]{\vspace*{2.5ex}\textsc{\Large\color{cvblue}#1}\par%
+     \vspace*{-2ex}{\color{cvblue}\hrulefill}\par}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[colorlinks = true, urlcolor = black, linkcolor = black]{hyperref}
+
+\begin{document}
+
+% Style definitions -- killing the unnecessary space and adding the skips explicitly
+\setlength{\topskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\pagestyle{empty}
+\raggedbottom
+
+\begin{minipage}[t]{0.33\textwidth} %% Left column -- outer definition
+%  Left column -- top dark rectangle
+\colorbox{cvblue}{\begin{minipage}[t][5mm][t]{\textwidth}\null\hfill\null\end{minipage}}
+
+\vspace{-.6ex} % Eliminates the small gap
+\colorbox{cvblue!90}{\color{white}  %% LEFT BOX
+\kern0.09\textwidth\relax% Left margin provided explicitly
+\begin{minipage}[t][293mm][t]{0.82\textwidth}
+\raggedright
+\vspace*{2.5ex}
+
+        \Huge \textbf{\textsc{王锦添}}\normalsize
+
+        % 建议把图片文件名改成无空格英文，如 photo.jpg
+        \null\hfill\includegraphics[width=0.65\textwidth]{证件照 侧脸.jpg}\hfill\null
+
+        % 删掉这里的 \linespread{1.5} --------------------↓↓
+        % \linespread{1.5}
+
+        \headleft{个人简介}
+        \textbf{牛津大学物理系硕士在读学生}，热爱科学、技术与科研实践。具备学术项目经验、创新意识与协作式问题求解能力。重视严谨与创造，乐于把理论转化为应用；好奇、适应力强、有抗压能力，喜欢在富有智性挑战的环境中成长。
+        \vspace{0.3em}
+
+        \headleft{联系方式}
+        \small
+        \MVAt\ {\small jintian.wang@exeter.ox.ac.uk} \\[0.4ex]
+        \Mobilefone\ $+44\ 7379\,775498$ \\[0.5ex]
+        \Mundus\ \href{https://github.com/Jintian-JTST}{\textcolor{white}{github.com/Jintian-JTST}} \\[0.1ex]
+        \Letter\ Exeter College, Turl Street, Oxford, OX1 3DP, UK
+        \normalsize
+        \vspace{0.3em}
+
+        \headleft{个人信息}
+        出生年份：\textbf{2007} \\[0.5ex]
+        国籍：\textbf{中国} \\[0.5ex]
+        语言：英语（C1）、中文（母语）
+        \vspace{0.3em}
+
+        \headleft{具备技能}
+        \begin{itemize}
+          \item Python, C, Arduino, \LaTeX
+          \item Blender, Pr, PCB 设计
+          \item HTML, CAD, Unity, Java
+          \item Word, Excel, PowerPoint
+          \item 沟通表达与团队协作
+        \end{itemize}
+      \end{minipage}%
+
+\kern0.09\textwidth\relax%%Right margin provided explicitly to stretch the colourbox
+}
+\end{minipage}% Right column
+\hskip2.5em% Left margin for the white area
+\begin{minipage}[t]{0.56\textwidth}
+\setlength{\parskip}{0.8ex}% Adds spaces between paragraphs; use \\ to add new lines without this space. Shrink this amount to fit more data vertically
+
+\vspace{2ex}
+
+    \headright{\color{cvblue}\textbf{个人履历}}
+    \is
+    \textit{\href{https://adventure-x.org/en}{Adventure X} 黑客松} \textsc{\color{cvblue}\textbf{软件工程师}} \dates{Jul 2025}\\
+    与另外两名队员共同协作开发\href{https://github.com/CarterWells111/OneTouchReality}{\textit{OneTouchReality}}：可交互式机械力反馈手套 。基于 \textit{Python} 的 \textit{MediaPipe} 库实现手势识别，将运动信息传至 \textit{Unity}进行虚拟和现实交互，通过 \textit{Arduino} 实现机械臂的 3D 控制与实时运动。在活动期间主要负责控制逻辑与机械结构设计，打通虚拟与现实世界的交互与触觉反馈。\vspace{0.3em}
+
+    \is
+    \textit{HSRT} \textsc{\color{cvblue}\textbf{技术总监}} \dates{Jun 2025}\\
+    加入了隶属于\textbf{高中生赛车科技联赛}（\textit{High-school Society of Racecar Technologies}/HRST）旗下的 \href{https://github.com/Jintian-JTST/APEXION-HSRT-AE-66-Technical-Document}{\textcolor{cvblue}{\textit{APEXION}}} 车队，参与底盘测试、地效风扇制作与技术文档撰写；在比赛期间协调维修与测试；车队获得第3名。\vspace{0.3em}
+
+    \is
+    \textsc{\color{cvblue}{\textbf{物理社副社长}}} \dates{Sep 2024 -- Oct 2025}\\
+    属于学校最具学术传统的社团之一；负责编写入社考卷、通过搭建实际电路讲解光伏太阳能发电板的原理；全年组织、主持与讲解超过30次社团活动，内容涵盖电磁学、量子力学、量子场论 等主题。\vspace{0.3em}
+
+    \is
+    \textit{\href{https://github.com/Jintian-JTST/International-Project-Qualification}{\textcolor{cvblue}{IPQ}}}  \textsc{\color{cvblue}\textbf{研究员}} \dates{Mar 2023 -- Mar 2024}\\
+    研究物理摆在水介质中的阻尼效应；建立两种阻力模型，推导运动方程并用近似方法预测周期；开展实验并使用 \textit{Matplotlib}、\textit{NumPy}、\textit{SciPy} 分析数据，对比实验模型，反思总结。实现了理论与实验的对接。\vspace{0.3em}
+
+    \is
+    \textbf{数电社}\textsc{\color{cvblue}\textbf{创始人}} \dates{Aug 2022 -- Jun 2023}\\
+    探索计算机科学与物理的交叉；带领超过15名成员在一年内开展超过20次活动，讲解计算机工作机理，探究计算机组成架构，带领社团成员阅读《计算机组成原理》；动手搭建并实现的二进制全加器，参与校社团展并且获得星级社团。\vspace{0.3em}
+
+    \headright{\color{cvblue}\textbf{教育经历}}
+
+    \textsc{\color{cvblue}\textbf{牛津大学物理学硕士}} \dates{Oct 2025 -- Jun 2029}\\
+    隶属 \textit{Exeter College}（埃克塞特学院）；学习理论与实验物理并完成全部实验课程；
+    在 \textit{Andrew Steane 教授} 与 \textit{Garret Cotter 教授} 指导下进修；
+    加入 \textit{\href{https://www.oxforduniracing.com/}{OUR}}（牛津赛车队）、
+    \textit{\href{https://oxford-physsoc.com/}{OUPS}}（牛津物理协会）、
+    \textit{\href{https://www.instagram.com/oucs_official/}{OUCS}}（牛津中国学生会）、
+    \textit{\href{https://www.linkedin.com/company/oxford-china-forum/}{OCF}}（牛津中国论坛）
+    等组织。\vspace{0.3em}
+
+    \textsc{\color{cvblue}\textbf{全日制高中}} \dates{Sep 2022 -- Jun 2025}\\
+    就读于 \href{https://www.linkedin.com/school/guanghua-cambridge-international-school-%E5%85%89%E5%8D%8E%E5%89%91%E6%A1%A5/}{光华剑桥国际学校（GHCIS）}，
+    完成三年 A-Level 课程：数学、高数、物理、中文、IPQ、计算机科学，并选修经济学与化学；最终成绩 A*A*A*A*A*A。
+
+    \headright{\color{cvblue}\textbf{兴趣爱好}}
+
+    艺术： 学习绘画10年；获得社会艺术水平国家等级素描八级证书。
+
+    跑步： 自小学起坚持长跑，身体素质良好；目标参加2026牛津半马。
+\end{minipage}
+
+\end{document}
